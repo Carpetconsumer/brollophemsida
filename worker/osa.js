@@ -98,7 +98,7 @@ export async function hasAdminKey(request, env) {
 export async function handleExport(request, env) {
   if (!(await hasAdminKey(request, env))) return new Response("Fel nyckel.", { status: 403 });
   const { results } = await env.DB.prepare("SELECT * FROM svar ORDER BY id").all();
-  const head = ["Tid", "Namn", "E-post", "Kommer", "Fler i sällskapet", "Mat och allergier", "Låtönskning", "Hälsning", "Bekräftelse"];
+  const head = ["Tid", "Namn", "E-post", "Kommer", "Fler från inbjudan", "Mat och allergier", "Låtönskning", "Hälsning", "Bekräftelse"];
   const lines = [head.map(cell).join(";")];
   for (const r of results) {
     const t = stockholm.format(new Date(r.skapad));

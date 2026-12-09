@@ -191,7 +191,7 @@ test("CSV-export kräver nyckel och fungerar i svenskt Excel", async () => {
   const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(await res.arrayBuffer());
   assert.equal(text.charCodeAt(0), 0xfeff);
   const lines = text.slice(1).split("\r\n");
-  assert.equal(lines[0], "Tid;Namn;E-post;Kommer;Fler i sällskapet;Mat och allergier;Låtönskning;Hälsning;Bekräftelse");
+  assert.equal(lines[0], "Tid;Namn;E-post;Kommer;Fler från inbjudan;Mat och allergier;Låtönskning;Hälsning;Bekräftelse");
   assert.match(lines[1], /;Anna Svensson;anna@example\.com;Ja;Erik;Vegetariskt;Dancing Queen;"'=HYPERLINK\(""x""\)\nrad två";skickad$/);
   assert.match(lines[2], /;Bo;anna@example\.com;Nej;;;;Grattis!;skickad$/);
 });

@@ -26,7 +26,7 @@ const firstName = (s) => s.namn.split(/\s+/)[0];
 
 function answerRows(s) {
   const rows = [["Namn", s.namn], ["E-post", s.epost], ["Kommer", s.kommer ? "Ja" : "Nej"]];
-  if (s.kommer) rows.push(["Fler i sällskapet", s.fler || "–"], ["Mat och allergier", s.mat || "–"], ["Låtönskning", s.lat || "–"]);
+  if (s.kommer) rows.push(["Fler från inbjudan", s.fler || "–"], ["Mat och allergier", s.mat || "–"], ["Låtönskning", s.lat || "–"]);
   rows.push(["Hälsning", s.halsning || "–"]);
   return rows;
 }
